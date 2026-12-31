@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ssdlxrrcrvstcndndhbv.supabase.co; img-src data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-jGBBE3EWzaUUhccrMZGwwA6Ng2p2j0T52JD8lSM/eS8='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://ssdlxrrcrvstcndndhbv.supabase.co; img-src data: blob:; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'sha256-PPTYn33WW2xLo24WjE6VpKIw8Dv4EwJPLDEIKFuCOdA='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#1C4FD8">
 <title>Build Day: live board</title>
 <style>
@@ -186,7 +186,7 @@ function hdraw(d,force){hs=d;const k=JSON.stringify(d);if(!force&&(k===hsig||doc
 let ssig='';function stage(){poll(async()=>{const d=await rpc('stage',{p_code:CODE}),k=JSON.stringify(d);if(k===ssig)return;ssig=k;
   const done=d.done[d.step]||0,pc=d.people?Math.round(done/d.people*100):0;
   app.innerHTML='<div class="st"><div class="sh"><h1>'+(d.wall_open?'THE WALL':'BUILD DAY')+'</h1><span class="big">'+d.people+' BUILDING · '+d.online+' ONLINE</span></div>'
-  +(d.wall_open?'<div style="min-height:0;display:flex;flex-direction:column">'+(d.votes_open?'<div class="msg" style="margin:0 0 2vh">Voting is open on your phone. '+d.votes_cast+' votes so far.</div>':winners(d))+'<div class="wall">'+(d.posts.length?d.posts.map(card).join(''):'<p class="big">Your tools will appear here.</p>')+'</div></div>'
+  +(d.wall_open?'<div style="min-height:0;display:flex;flex-direction:column">'+(d.votes_open?'<div class="msg" style="margin:0 0 2vh">Voting is open on your phone. '+d.votes_cast+(d.votes_cast===1?' vote':' votes')+' so far.</div>':winners(d))+'<div class="wall">'+(d.posts.length?d.posts.map(card).join(''):'<p class="big">Your tools will appear here.</p>')+'</div></div>'
   :'<div class="main"><div class="qr">'+(QR[CODE]||'')+'<span>SCAN TO JOIN</span></div><div><span class="tag" style="font-size:2.6vh">STEP '+d.step+' OF '+S.length+'</span><p class="now">'+S[d.step-1].t.toUpperCase()+'</p><div class="bar" role="img" aria-label="'+done+' of '+d.people+' done"><i style="width:'+pc+'%"></i></div><p class="big" style="margin-top:1.6vh">'+done+' OF '+d.people+' DONE</p>'+(d.message?'<div class="msg">'+esc(d.message)+'</div>':'')+'</div></div>')+'</div>';
   fillImages(app,'post_image',{p_code:CODE})},3000)}
 
