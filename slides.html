@@ -777,7 +777,7 @@ window.__deck={go,step};
     const st=b.closest('.stage'),kids=[...b.children];
     const fits=z=>{kids.forEach(c=>c.style.zoom=z);const r=st.getBoundingClientRect(),k=r.width/1440;
       return [...b.querySelectorAll('*')].every(e=>{const x=e.getBoundingClientRect();return !x.width&&!x.height||(x.bottom-r.top)/k<=788&&(x.right-r.left)/k<=1386&&(!e.matches('.sign,.h-prompt,h3')||e.scrollWidth<=e.clientWidth+1)})};
-    let z=1;while(z<1.32&&fits(+(z+.03).toFixed(2)))z=+(z+.03).toFixed(2);fits(z)});document.body.classList.remove('h-fit')});
+    let z=1;while(z>.8&&!fits(z))z=+(z-.03).toFixed(2);while(z<1.32&&fits(+(z+.03).toFixed(2)))z=+(z+.03).toFixed(2);fits(z)});document.body.classList.remove('h-fit')});
   document.addEventListener('click',e=>{const b=e.target.closest('.h-copy');if(!b)return;
     const t=b.closest('.h-prompt,.h-resc').querySelector('q').innerText;
     const ok=()=>{b.textContent='COPIED';setTimeout(()=>b.textContent='COPY',1500)};
